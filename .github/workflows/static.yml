@@ -29,12 +29,27 @@ jobs:
         run: bun install
       - name: Build
         run: bun run build -- --base=/cairo-luxe-estate-finder/
+      - name: Find output folder
+        id: find_out
+        run: |
+          if [ -f "dist/index.html" ]; then
+            echo "dir=./dist" >> $GITHUB_OUTPUT
+          elif [ -f ".output/public/index.html" ]; then
+            echo "dir=./.output/public" >> $GITHUB_OUTPUT
+          elif [ -f "build/index.html" ]; then
+            echo "dir=./build" >> $GITHUB_OUTPUT
+          elif [ -f "out/index.html" ]; then
+            echo "dir=./out" >> $GITHUB_OUTPUT
+          else
+            FOUND=$(find . -maxdepth 4 -name "index.html" -not -path "./node_modules/*" | head -n 1)
+            echo "dir=$(dirname "$FOUND")" >> $GITHUB_OUTPUT
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: ${{ steps.find_out.outputs.dir }}
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
