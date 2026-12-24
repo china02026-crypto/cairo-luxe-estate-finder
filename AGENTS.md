@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business contact details (WhatsApp number, phone, email, social links) live only in `src/lib/site-config.ts`; build every WhatsApp link with `whatsappLink()`. Why: one place to change before publishing.
+- Listings live in `src/lib/properties.ts`; the active listing filter is the `type` search param on `/`. Why: filtered views stay shareable.
+- The site is Arabic and RTL: use logical utilities (`start-*`, `end-*`, `ms-*`, `border-s`), never left/right ones. Why: layout must mirror correctly.
