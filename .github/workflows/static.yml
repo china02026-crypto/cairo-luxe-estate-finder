@@ -2,7 +2,7 @@ name: Deploy Vite site to Pages
 
 on:
   push:
-    branches: ['main']
+    branches: ['main', 'fix/pages-prerender']
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: bun install
       - name: Build
-        run: bun run build -- --base=/cairo-luxe-estate-finder/
+        run: PAGES_BUILD=true bun run build -- --base=/cairo-luxe-estate-finder/
       - name: Find output folder
         id: find_out
         run: |
@@ -42,6 +42,7 @@ jobs:
             echo "dir=./out" >> $GITHUB_OUTPUT
           else
             FOUND=$(find . -maxdepth 4 -name "index.html" -not -path "./node_modules/*" | head -n 1)
+          test -n "$FOUND" || exit 1
             echo "dir=$(dirname "$FOUND")" >> $GITHUB_OUTPUT
           fi
       - name: Setup Pages
@@ -52,4 +53,5 @@ jobs:
           path: ${{ steps.find_out.outputs.dir }}
       - name: Deploy to GitHub Pages
         id: deployment
+        if: github.ref == 'refs/heads/main'
         uses: actions/deploy-pages@v4
