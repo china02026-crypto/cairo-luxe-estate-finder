@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
-import logo from "@/assets/vip-logo.png.asset.json";
+import logo from "@/assets/vip-logo.png";
 import { Button } from "@/components/ui/button";
 import { SITE, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -43,7 +43,7 @@ export function Navbar() {
         )}
       >
         <a href="#home" className="flex shrink-0 items-center gap-3" aria-label={SITE.fullName}>
-          <img src={logo.url} alt="" width={540} height={370} className="h-10 w-auto" />
+          <img src={logo} alt="" width={540} height={370} className="h-10 w-auto" />
           <span className="flex flex-col leading-none">
             <span className="font-display text-xl font-extrabold tracking-wider text-gold-gradient">
               {SITE.name}
