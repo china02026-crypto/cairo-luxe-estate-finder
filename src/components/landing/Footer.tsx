@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
-import logo from "@/assets/vip-logo.png.asset.json";
+import logo from "@/assets/vip-logo.png";
 import { Button } from "@/components/ui/button";
 import { SITE, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/site-config";
 
@@ -56,7 +56,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-3">
               <img
-                src={logo.url}
+                src={logo}
                 alt=""
                 width={540}
                 height={370}

@@ -15,10 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: bun install
       - name: Build
-        run: bun run build -- --base=/cairo-luxe-estate-finder/
+        run: PAGES_BUILD=true bun run build -- --base=/cairo-luxe-estate-finder/
       - name: Find output folder
         id: find_out
         run: |
@@ -42,6 +39,7 @@ jobs:
             echo "dir=./out" >> $GITHUB_OUTPUT
           else
             FOUND=$(find . -maxdepth 4 -name "index.html" -not -path "./node_modules/*" | head -n 1)
+          test -n "$FOUND" || exit 1
             echo "dir=$(dirname "$FOUND")" >> $GITHUB_OUTPUT
           fi
       - name: Setup Pages
@@ -50,6 +48,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ steps.find_out.outputs.dir }}
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
