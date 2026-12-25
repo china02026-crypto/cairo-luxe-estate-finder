@@ -2,7 +2,7 @@ name: Deploy Vite site to Pages
 
 on:
   push:
-    branches: ['main', 'fix/pages-prerender']
+    branches: ['main']
   workflow_dispatch:
 
 permissions:
